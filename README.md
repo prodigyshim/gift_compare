@@ -41,6 +41,7 @@ Windows에서는 `start.bat`을 더블클릭하면 됩니다.
 ## 데이터 갱신
 
 - 사이트의 `data.json`은 **매일 05:00(KST)** GitHub Actions가 자동으로 갱신합니다.
+  브라우저는 용량을 줄이기 위해 미리 압축한 `data.json.gz`를 먼저 읽고, 지원하지 않으면 `data.json`으로 대체합니다.
 - 직접 갱신하려면:
 
 ```bash
@@ -64,6 +65,7 @@ gift_compare/
 ├─ styles.css              # 다크 + 라임 테마, 반응형
 ├─ app.js                  # 검색·필터·렌더링·비교·CSV
 ├─ data.json               # 상품/이벤트 스냅샷 (공개 데이터)
+├─ data.json.gz            # 위 스냅샷의 gzip 압축본 (브라우저 우선 로드)
 ├─ data.py                 # 원본 API 수집·가공
 ├─ serve.py                # 로컬 미리보기 서버 (gzip 지원)
 ├─ manifest.webmanifest    # PWA 매니페스트
