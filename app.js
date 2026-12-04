@@ -4,6 +4,7 @@
 
   const BASE = "https://www.ilovegohyang.go.kr";
   const DATA_URL = "./data.json";
+  const DATA_GZ_URL = "./data.json.gz";
   const PAGE = 36;
   const CKEY = "gohyang-compare-v1";
   const nf = new Intl.NumberFormat("ko-KR");
@@ -73,13 +74,32 @@
   }
 
   /* ── data ─────────────────────────────────────────────── */
+  async function fetchDataset(url) {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const buf = await res.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    const gzipped = bytes.length > 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
+
+    if (!gzipped) return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+    if (typeof DecompressionStream === "undefined") {
+      throw new Error("This browser cannot decompress gzip");
+    }
+    const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return JSON.parse(await new Response(stream).text());
+  }
+
   async function loadData(silent) {
     try {
       const prev = DATA?.generatedAt;
-      const url = silent ? `${DATA_URL}?v=${Date.now()}` : DATA_URL;
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const d = await res.json();
+      const bust = silent ? `?v=${Date.now()}` : "";
+      let d;
+      try {
+        d = await fetchDataset(DATA_GZ_URL + bust);
+      } catch (gzErr) {
+        console.warn("data.json.gz unavailable, falling back to data.json", gzErr);
+        d = await fetchDataset(DATA_URL + bust);
+      }
       DATA = d;
 
       BY_ID = new Map(d.items.map((it) => [it.id, it]));

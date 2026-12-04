@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """고향사랑e음 답례품 + 진행중 이벤트 데이터 수집/캐시."""
+import gzip
 import json
 import re
 import html
@@ -144,8 +145,17 @@ def build():
     tmp = CACHE_PATH.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     tmp.replace(CACHE_PATH)
+
+    # GitHub Pages는 JSON을 gzip으로 내려주지 않으므로 미리 압축해 둔다.
+    raw = CACHE_PATH.read_bytes()
+    gz_path = CACHE_PATH.with_name(CACHE_PATH.name + ".gz")
+    gz_tmp = gz_path.with_name(gz_path.name + ".tmp")
+    gz_tmp.write_bytes(gzip.compress(raw, 9, mtime=0))
+    gz_tmp.replace(gz_path)
+
     print(f"[3/3] 저장 완료: {CACHE_PATH} "
-          f"({CACHE_PATH.stat().st_size/1024/1024:.2f}MB, 상품 {len(items)} / 이벤트 {len(events)})")
+          f"({CACHE_PATH.stat().st_size/1024/1024:.2f}MB → gzip {gz_path.stat().st_size/1024:.0f}KB, "
+          f"상품 {len(items)} / 이벤트 {len(events)})")
     return payload
 
 

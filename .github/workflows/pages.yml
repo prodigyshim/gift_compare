@@ -23,7 +23,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp index.html styles.css app.js data.json manifest.webmanifest \
+          cp index.html styles.css app.js data.json data.json.gz manifest.webmanifest \
              icon-192.png icon-512.png .nojekyll _site/
 
       - uses: actions/configure-pages@v5
