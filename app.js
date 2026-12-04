@@ -3,6 +3,7 @@
   "use strict";
 
   const BASE = "https://www.ilovegohyang.go.kr";
+  const DATA_URL = "./data.json";
   const PAGE = 36;
   const CKEY = "gohyang-compare-v1";
   const nf = new Intl.NumberFormat("ko-KR");
@@ -74,7 +75,9 @@
   /* ── data ─────────────────────────────────────────────── */
   async function loadData(silent) {
     try {
-      const res = await fetch("/api/data", { cache: "no-store" });
+      const prev = DATA?.generatedAt;
+      const url = silent ? `${DATA_URL}?v=${Date.now()}` : DATA_URL;
+      const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const d = await res.json();
       DATA = d;
@@ -102,13 +105,17 @@
       syncControls();
       applyFilters(true);
 
-      if (silent) toast("최신 데이터로 새로 고쳤어요");
+      if (silent) {
+        toast(prev && prev === d.generatedAt
+          ? "이미 최신 데이터예요"
+          : "최신 데이터로 새로 고쳤어요");
+      }
     } catch (err) {
       console.error(err);
       el.grid.innerHTML = "";
       el.empty.hidden = false;
       el.resultCount.textContent = "데이터 오류";
-      el.resultMeta.textContent = "서버가 실행 중인지 확인해 주세요.";
+      el.resultMeta.textContent = "data.json을 불러오지 못했어요. 웹 주소로 접속하거나 start.bat으로 실행해 주세요.";
       toast("데이터를 불러오지 못했어요");
     }
   }
@@ -203,9 +210,9 @@
     }
     prices.sort((a, b) => a - b);
     const median = prices[Math.floor(prices.length / 2)];
-    el.resultMeta.textContent =
-      `중간값 ${nf.format(median)}P · 평균 ${nf.format(Math.round(sum / n))}P · ` +
-      `이벤트 있는 상품 ${nf.format(evCount)}개`;
+    el.resultMeta.innerHTML =
+      `<span>중간값 ${nf.format(median)}P</span> · <span>평균 ${nf.format(Math.round(sum / n))}P</span> · ` +
+      `<span>이벤트 있는 상품 ${nf.format(evCount)}개</span>`;
   }
 
   function isDirty() {
@@ -344,6 +351,11 @@
     const list = [...state.compare].map((id) => BY_ID.get(id)).filter(Boolean);
     if (list.length < 2) return toast("2개 이상 담아야 비교할 수 있어요");
 
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      renderCompareCards(list);
+      return;
+    }
+
     const grid = document.createElement("div");
     grid.className = "cmp-grid";
     grid.style.setProperty("--n", list.length);
@@ -399,6 +411,52 @@
     openModal(el.compareModal);
   }
 
+  function renderCompareCards(list) {
+    el.cmpBody.innerHTML = `<div class="cmp-cards">${list.map((it, idx) => {
+      const evs = REGION_EVENTS.get(it.regionCode) || [];
+      return `
+        <article class="cmp-card">
+          <div class="cmp-card-head">
+            ${it.img
+              ? `<img src="${esc(it.img)}" alt="" referrerpolicy="no-referrer">`
+              : `<div class="cmp-card-thumb ph"><svg><use href="#i-gift"/></svg></div>`}
+            <div class="cmp-card-title">
+              <span class="cmp-rank">${idx + 1}</span>
+              <p class="cmp-name">${esc(it.name)}</p>
+              <p class="cmp-region">${esc(it.region)}</p>
+            </div>
+          </div>
+          <div class="cmp-card-rows">
+            <div>
+              <span>포인트</span>
+              <strong class="cmp-price">${nf.format(it.price)}<span>P</span></strong>
+            </div>
+            <div>
+              <span>진행중 이벤트</span>
+              <strong>${evs.length ? `${evs.length}건` : `<span class="cmp-none">없음</span>`}</strong>
+            </div>
+          </div>
+          <div class="cmp-card-evs">
+            ${evs.length
+              ? evs.map((ev) => `
+                <div class="cmp-ev">
+                  <strong>${esc(ev.name)}</strong>
+                  <em>${esc(ev.start)} ~ ${esc(ev.end)}</em>
+                  <p>${esc(ev.body || "본문이 이미지로만 제공됩니다. 상세페이지에서 확인해 주세요.")}</p>
+                </div>`).join("")
+              : `<p class="cmp-none">진행중 이벤트가 없습니다.</p>`}
+          </div>
+          <a class="cmp-link" href="${detailURL(it.code)}" target="_blank" rel="noopener">
+            상세페이지 <svg class="ico"><use href="#i-external"/></svg>
+          </a>
+        </article>`;
+    }).join("")}</div>`;
+
+    el.cmpBody.querySelectorAll("img").forEach((img) =>
+      img.addEventListener("error", () => { img.style.visibility = "hidden"; }, { once: true }));
+    openModal(el.compareModal);
+  }
+
   function saveCompare() {
     try { localStorage.setItem(CKEY, JSON.stringify([...state.compare])); } catch (e) { /* ignore */ }
   }
@@ -434,6 +492,7 @@
   }
 
   function openModal(modal) {
+    el.toast.classList.remove("show");
     modal.hidden = false;
     document.body.classList.add("modal-open");
   }
@@ -594,41 +653,19 @@
     if (refreshing) return;
     refreshing = true;
     el.refreshBtn.disabled = true;
-    el.refreshBtn.querySelector("use").setAttribute("href", "#i-refresh");
-    el.refreshBtn.classList.add("spinning");
-    el.refreshBtn.querySelector("span").textContent = "갱신 중";
-    const icon = el.refreshBtn.querySelector("svg");
-    icon.style.animation = "spin 1s linear infinite";
+    el.refreshBtn.querySelector("span").textContent = "확인 중";
 
     const finish = () => {
       refreshing = false;
       el.refreshBtn.disabled = false;
       el.refreshBtn.querySelector("span").textContent = "새로고침";
-      icon.style.animation = "";
     };
 
     try {
-      const res = await fetch("/api/refresh", { method: "POST" });
-      if (res.status === 409) toast("이미 갱신 중이에요");
-      const started = Date.now();
-      const timer = setInterval(async () => {
-        if (Date.now() - started > 120000) {
-          clearInterval(timer);
-          finish();
-          toast("갱신이 오래 걸리고 있어요. 잠시 후 다시 확인해 주세요");
-          return;
-        }
-        try {
-          const s = await (await fetch("/api/status", { cache: "no-store" })).json();
-          if (!s.refreshing) {
-            clearInterval(timer);
-            await loadData(true);
-            finish();
-          }
-        } catch (e) { /* keep polling */ }
-      }, 2000);
+      await loadData(true);
     } catch (e) {
-      toast("갱신 요청에 실패했어요");
+      toast("데이터를 다시 불러오지 못했어요");
+    } finally {
       finish();
     }
   }

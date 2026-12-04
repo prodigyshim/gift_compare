@@ -1,64 +1,86 @@
-# 고향선물 — 답례품 탐색·비교
+# 고향선물 — 고향사랑e음 답례품 탐색·비교
 
-고향사랑e음(ilovegohyang.go.kr)의 답례품 14,000여 개와 진행중 이벤트를 한 화면에서
-필터링하고, 최대 4개까지 나란히 비교하는 로컬 웹앱입니다.
+고향사랑e음(ilovegohyang.go.kr)의 답례품 **14,000여 개**와 **진행중 이벤트 128개**를
+포인트·지역·이벤트로 걸러서, 최대 4개까지 나란히 비교하는 웹앱입니다.
 
-![고향선물 화면](docs/screenshot.jpg)
+**바로 열기 → [prodigyshim.github.io/gift_compare](https://prodigyshim.github.io/gift_compare/)**
 
-## 실행
+[![Deploy to GitHub Pages](https://github.com/prodigyshim/gift_compare/actions/workflows/pages.yml/badge.svg)](https://github.com/prodigyshim/gift_compare/actions/workflows/pages.yml)
 
-```bash
-git clone https://github.com/prodigyshim/gift_compare.git
-cd gift_compare
-pip install -r requirements.txt
-python app.py
-```
+![데스크톱 화면](docs/screenshot.jpg)
 
-Windows에서는 `start.bat`을 더블클릭해도 됩니다.
-
-- 자동으로 브라우저가 열립니다: http://127.0.0.1:8765
-- 브라우저가 열리지 않으면 주소를 직접 입력하세요.
-- 종료: 실행 중인 터미널에서 `Ctrl + C`
-
-> `data.json` 캐시가 포함되어 있어 받자마자 바로 실행됩니다.
-> 캐시가 없거나 최신 데이터가 필요하면 상품·이벤트를 새로 받아옵니다(약 30~60초).
-
-## 데이터 갱신
-
-- 화면 우측 상단 **새로고침** 버튼: 서버가 원본 사이트에서 다시 수집합니다.
-- 터미널에서 직접: `python data.py`
+<p align="center">
+  <img src="docs/mobile.jpg" width="300" alt="모바일 화면">
+</p>
 
 ## 기능
 
 - **상품명 검색** — 상품명·지역명으로 즉시 검색 (`/` 키로 검색창 포커스)
-- **포인트 필터** — 1만/2만/3만/5만 프리셋 + 직접 입력 (기본 3만P 이하)
+- **포인트 필터** — 1만 / 2만 / 3만 / 5만 프리셋 + 직접 입력 (기본 3만P 이하)
 - **지역 필터** — 시·도별로 묶인 243개 지역
-- **진행중 이벤트** — 전체 / 진행중 / 없음. 카드의 이벤트 배지를 누르면 혜택 본문 확인
+- **진행중 이벤트** — 전체 / 진행중 / 없음. 카드 배지를 누르면 혜택 본문 확인
 - **정렬** — 추천(이벤트 우선·포인트 높은순), 포인트 낮은순/높은순, 상품명순, 지역순
-- **비교** — 카드에서 최대 4개 선택 → 하단 독에서 나란히 비교(포인트·이벤트·혜택 본문)
+- **비교** — 최대 4개 선택 → 하단 독에서 비교. 모바일은 카드형, 데스크톱은 표형
 - **CSV 저장** — 현재 필터 결과 전체를 엑셀에서 열 수 있는 UTF-8 CSV로 저장
+- **모바일 대응** — 반응형 레이아웃, 홈 화면에 추가(PWA), 안전 영역 대응
+
+## 실행 (로컬)
+
+```bash
+git clone https://github.com/prodigyshim/gift_compare.git
+cd gift_compare
+python serve.py
+```
+
+Windows에서는 `start.bat`을 더블클릭하면 됩니다.
+→ http://127.0.0.1:8765
+
+`data.json`이 포함되어 있어 별도 설치 없이 바로 실행됩니다.
+`file://`로 `index.html`을 직접 열면 데이터를 읽지 못하므로 위 서버를 사용하세요.
+
+## 데이터 갱신
+
+- 사이트의 `data.json`은 **매일 05:00(KST)** GitHub Actions가 자동으로 갱신합니다.
+- 직접 갱신하려면:
+
+```bash
+pip install -r requirements.txt
+python data.py
+```
+
+- 화면 우측 상단 **새로고침**은 최신 `data.json` 스냅샷을 다시 불러옵니다.
+
+## 배포
+
+`main` 브랜치에 push하면 `.github/workflows/pages.yml`이 GitHub Pages로 자동 배포합니다.
+최초 1회만 저장소 **Settings → Pages → Source**가 `GitHub Actions`로 설정되어 있어야 하며,
+워크플로의 `configure-pages` 단계가 자동으로 활성화를 시도합니다.
 
 ## 구성
 
 ```
-gift-compare/
-├─ app.py            # Flask 서버 (정적 파일 + API 프록시/캐시)
-├─ data.py           # 원본 API 수집·가공 (data.json 생성)
-├─ data.json         # 상품/이벤트 캐시 (공개 데이터)
-├─ requirements.txt
-├─ start.bat
-├─ docs/
-│  └─ screenshot.jpg
-└─ static/
-   ├─ index.html
-   ├─ styles.css   # 다크 + 라임 테마
-   └─ app.js       # 필터·렌더링·비교 로직
+gift_compare/
+├─ index.html              # 페이지
+├─ styles.css              # 다크 + 라임 테마, 반응형
+├─ app.js                  # 검색·필터·렌더링·비교·CSV
+├─ data.json               # 상품/이벤트 스냅샷 (공개 데이터)
+├─ data.py                 # 원본 API 수집·가공
+├─ serve.py                # 로컬 미리보기 서버 (gzip 지원)
+├─ manifest.webmanifest    # PWA 매니페스트
+├─ icon-192.png / icon-512.png
+├─ docs/                   # README용 스크린샷
+└─ .github/workflows/
+   ├─ pages.yml            # GitHub Pages 배포
+   └─ update-data.yml      # 매일 데이터 갱신
 ```
 
-## 데이터
+## 데이터 · 개인정보
 
 - 상품·이벤트는 고향사랑e음의 **공개 조회 API**에서 비로그인 상태로 수집합니다.
-- 로그인·쿠키·토큰을 사용하지 않으며, 개인정보를 저장하지 않습니다.
-- 상품 이미지는 원본 사이트 URL을 그대로 불러옵니다.
+- 로그인·쿠키·토큰을 사용하지 않으며, 이용자 개인정보를 저장하지 않습니다.
+- 비교 목록은 브라우저 `localStorage`에만 저장되고 서버로 전송되지 않습니다.
+- 상품 이미지는 원본 사이트 URL을 불러옵니다.
 - 표시 포인트는 답례품 선택 시 차감되는 포인트이며, 재고·가격은 원본 사이트가 우선입니다.
-- 개인용 도구이며, 원본 사이트의 이용 정책을 확인해 사용하세요.
+
+개인 프로젝트이며 고향사랑e음과 공식적인 관계가 없습니다.
+원본 사이트의 이용 정책을 확인해 사용하세요.

@@ -2,12 +2,19 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080a08">
+<meta name="description" content="고향사랑e음 답례품 14,000여 개를 포인트·지역·진행중 이벤트로 골라 최대 4개까지 비교하세요.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="고향선물">
 <title>고향선물 — 답례품 탐색·비교</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c8f24e'/%3E%3Cg fill='none' stroke='%23101604' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='13' width='20' height='12' rx='2'/%3E%3Cpath d='M5 13h22M16 13v12M16 13S14 6 11 7.5A3 3 0 0 0 11 13h5Zm0 0s2-7 5-5.5A3 3 0 0 1 21 13h-5Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/static/styles.css">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -30,13 +37,13 @@
 
 <header class="topbar">
   <div class="shell topbar-inner">
-    <a class="brand" href="/" aria-label="고향선물 홈">
+    <a class="brand" href="./" aria-label="고향선물 홈">
       <span class="brand-mark"><svg><use href="#i-gift"/></svg></span>
       <span class="brand-text"><strong>고향선물</strong><span>답례품 탐색 · 비교</span></span>
     </a>
     <div class="topbar-right">
       <span class="data-time" id="dataTime">데이터 불러오는 중…</span>
-      <button class="btn ghost sm" id="refreshBtn" type="button">
+      <button class="btn ghost sm" id="refreshBtn" type="button" title="최신 데이터 스냅샷 다시 불러오기">
         <svg class="ico"><use href="#i-refresh"/></svg><span>새로고침</span>
       </button>
     </div>
@@ -132,7 +139,7 @@
 
 <footer class="footer shell">
   <p>데이터 출처 · <a href="https://www.ilovegohyang.go.kr/goods/index-main.html" target="_blank" rel="noopener">고향사랑e음 답례품몰</a> · 진행중 이벤트 <span id="footEvents">–</span>건</p>
-  <p class="footer-note">표시 포인트는 답례품 선택 시 차감되는 포인트입니다. 실제 재고·가격은 원본 사이트에서 확인하세요.</p>
+  <p class="footer-note">데이터는 매일 자동 갱신됩니다. 표시 포인트는 답례품 선택 시 차감되는 포인트이며, 실제 재고·가격은 원본 사이트에서 확인하세요.</p>
 </footer>
 
 <div class="compare-dock" id="dock" aria-hidden="true">
@@ -171,6 +178,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/static/app.js"></script>
+<script src="./app.js"></script>
 </body>
 </html>
