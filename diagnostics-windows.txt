@@ -1,0 +1,4 @@
+platform: Windows-2025Server-10.0.26100-SP0
+DNS: 152.99.104.6
+https: FAIL ConnectTimeout: HTTPSConnectionPool(host='ilovegohyang.go.kr', port=443): Max retries exceeded with url: /api/item/list/list-new?page=1&itemsPerPage=3 (Caused by ConnectTimeoutError(<HTTPSConnection(host='ilovegohyang.go.kr', port=443) at 0x29f91740620>, 'Connection to ilovegohyang.go.kr timed out. (connect timeout=15)')) (15.0s)
+http: FAIL ConnectTimeout: HTTPConnectionPool(host='ilovegohyang.go.kr', port=80): Max retries exceeded with url: /api/item/list/list-new?page=1&itemsPerPage=3 (Caused by ConnectTimeoutError(<HTTPConnection(host='ilovegohyang.go.kr', port=80) at 0x29f91ea8fb0>, 'Connection to ilovegohyang.go.kr timed out. (connect timeout=15)')) (15.0s)
