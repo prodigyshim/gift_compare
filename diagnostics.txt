@@ -1,4 +1,0 @@
-DNS ilovegohyang.go.kr: 152.99.104.6
-DNS www.ilovegohyang.go.kr: 152.99.104.6
-GET 1: FAIL ConnectTimeout: HTTPSConnectionPool(host='ilovegohyang.go.kr', port=443): Max retries exceeded with url: /api/item/list/list-new?page=1&itemsPerPage=3 (Caused by ConnectTimeoutError(<HTTPSConnection(host='ilovegohyang.go.kr', port=443) at 0x74cc2289f620>, 'Connection to ilovegohyang.go.kr timed out. (connect timeout=20)')) (20.4s)
-GET 2: FAIL ConnectTimeout: HTTPSConnectionPool(host='ilovegohyang.go.kr', port=443): Max retries exceeded with url: /api/item/list/list-new?page=1&itemsPerPage=3 (Caused by ConnectTimeoutError(<HTTPSConnection(host='ilovegohyang.go.kr', port=443) at 0x74cc228d7890>, 'Connection to ilovegohyang.go.kr timed out. (connect timeout=20)')) (21.4s)
