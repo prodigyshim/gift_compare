@@ -5,9 +5,6 @@ on:
     # 매일 05:00 KST (20:00 UTC)
     - cron: "0 20 * * *"
   workflow_dispatch:
-  push:
-    paths:
-      - ".github/workflows/update-data.yml"
 
 permissions:
   contents: write
@@ -30,10 +27,31 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Check API reachability
+        id: probe
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import sys, requests
+          try:
+              r = requests.get(
+                  "https://ilovegohyang.go.kr/api/item/list/list-new",
+                  params={"page": 1, "itemsPerPage": 1},
+                  headers={"User-Agent": "Mozilla/5.0"},
+                  timeout=20,
+              )
+              r.raise_for_status()
+              print("reachable=1")
+          except Exception as exc:
+              print(f"API 접속 불가: {exc}", file=sys.stderr)
+              print("reachable=0")
+          PY
+
       - name: Collect latest data
+        if: steps.probe.outputs.reachable == '1'
         run: python data.py
 
       - name: Commit data.json if changed
+        if: steps.probe.outputs.reachable == '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
