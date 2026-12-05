@@ -62,9 +62,34 @@ def _img(v):
     return BASE + v if v.startswith("/") else v
 
 
+def _fetch_items(page_size=1000, workers=6):
+    """답례품 전체를 작은 페이지로 나눠 받아온다.
+
+    한 번에 2만 건을 요청하면 러너·회선에 따라 120초 타임아웃을 넘길 수 있어
+    페이지 단위로 병렬 수집한다.
+    """
+    first = _get("/api/item/list/list-new", {"page": 1, "itemsPerPage": page_size}, timeout=60)
+    pages = int(first.get("totalPages") or 1)
+    items = list(first.get("content") or [])
+    print(f"      답례품 {first.get('totalElements') or len(items)}건 / {pages}페이지")
+
+    if pages > 1:
+        def fetch_page(page):
+            return _get(
+                "/api/item/list/list-new",
+                {"page": page, "itemsPerPage": page_size},
+                timeout=60,
+            ).get("content") or []
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for chunk in pool.map(fetch_page, range(2, pages + 1)):
+                items.extend(chunk)
+    return items
+
+
 def build():
     print("[1/3] 답례품 목록 수집...")
-    raw_items = _get("/api/item/list/list-new", {"page": 1, "itemsPerPage": 20000}, timeout=120)["content"]
+    raw_items = _fetch_items()
 
     print("[2/3] 진행중 이벤트 수집...")
     raw_events = _get("/api/event",
@@ -81,16 +106,23 @@ def build():
             j = _get("/api/event",
                      {"page": 1, "itemsPerPage": 100, "ingCond": "Y", "locgovCode": code},
                      timeout=40)
-            return code, [e.get("featuredId") for e in (j.get("content") or [])]
+            return code, [e.get("featuredId") for e in (j.get("content") or [])], True
         except Exception as exc:  # noqa: BLE001
             print(f"      ! {code} 조회 실패: {exc}")
-            return code, []
+            return code, [], False
 
     event_region = {}
+    failed = []
     with ThreadPoolExecutor(max_workers=8) as pool:
-        for code, ids in pool.map(fetch_region, list(regions.keys())):
+        for code, ids, ok in pool.map(fetch_region, list(regions.keys())):
+            if not ok:
+                failed.append(code)
             for eid in ids:
                 event_region.setdefault(eid, code)
+    if failed:
+        print(f"      ! 지역 {len(failed)}/{len(regions)}곳 이벤트 연결 실패")
+        if len(failed) > max(10, len(regions) * 0.1):
+            raise RuntimeError(f"지역 이벤트 연결 실패가 너무 많습니다: {len(failed)}/{len(regions)}")
 
     events = []
     for e in raw_events:

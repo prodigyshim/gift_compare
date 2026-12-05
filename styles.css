@@ -130,7 +130,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   background: rgba(255, 255, 255, 0.018); border: 1px solid var(--line);
 }
 .stat span { display: block; font-size: 22px; font-weight: 740; letter-spacing: -0.04em; line-height: 1.1; color: #f2f5ec; font-variant-numeric: tabular-nums; }
-.stat:nth-child(3) span { color: var(--lime); }
+.stat:nth-child(4) span { color: var(--lime); }
 .stat small { display: block; margin-top: 6px; font-size: 9.5px; color: var(--muted-2); letter-spacing: 0.1em; text-transform: uppercase; }
 
 /* ── Controls */

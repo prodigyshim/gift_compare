@@ -71,6 +71,7 @@
     statItems: $("#statItems"),
     statUnder: $("#statUnder"),
     statEvents: $("#statEvents"),
+    statConfirmed: $("#statConfirmed"),
     eyebrowText: $("#eyebrowText"),
     footEvents: $("#footEvents"),
     dock: $("#dock"),
@@ -136,6 +137,7 @@
       el.statItems.textContent = nf.format(d.counts.items);
       el.statUnder.textContent = nf.format(d.counts.itemsUnder30k);
       el.statEvents.textContent = nf.format(d.counts.events);
+      if (el.statConfirmed) el.statConfirmed.textContent = nf.format(d.counts.eventsConfirmed ?? 0);
       el.dataTime.innerHTML = `데이터 <b>${fmtTime(d.generatedAt)}</b> 기준`;
       el.eyebrowText.textContent = `고향사랑e음 답례품 ${nf.format(d.counts.items)}개`;
       el.footEvents.textContent = nf.format(d.counts.events);
