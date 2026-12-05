@@ -11,6 +11,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
+import classify
+
 BASE = "https://ilovegohyang.go.kr"
 ROOT = Path(__file__).resolve().parent
 CACHE_PATH = ROOT / "data.json"
@@ -107,6 +109,13 @@ def build():
         })
     events.sort(key=lambda x: (x["start"], x["id"]), reverse=True)
 
+    # Rule-based benefit extraction (no LLM). Manual fixes live in event_tags.json.
+    classify.enrich_events(events)
+    cert_counts = {
+        key: sum(1 for e in events if e.get("certainty") == key)
+        for key in ("confirmed", "first_come", "raffle", "unknown")
+    }
+
     items = []
     seen = set()
     for x in raw_items:
@@ -136,6 +145,10 @@ def build():
             "events": len(events),
             "regions": len(regions),
             "itemsUnder30k": sum(1 for i in items if i["price"] <= 30000),
+            "eventsConfirmed": cert_counts["confirmed"],
+            "eventsFirstCome": cert_counts["first_come"],
+            "eventsRaffle": cert_counts["raffle"],
+            "eventsUnknown": cert_counts["unknown"],
         },
         "regions": [{"code": c, "name": n} for c, n in sorted(regions.items(), key=lambda kv: kv[1])],
         "events": events,
@@ -160,4 +173,10 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+
+    if "--reclassify" in sys.argv:
+        # Re-run the event classifier on the cached data.json without refetching.
+        classify.apply_to_data()
+    else:
+        build()

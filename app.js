@@ -17,7 +17,27 @@
 
   const detailURL = (code) => `${BASE}/items/details.html?code=${encodeURIComponent(code || "")}`;
 
-  const state = { q: "", max: 30000, ev: "all", region: "", sort: "recommend", compare: new Set() };
+  const CERT = {
+    confirmed: { short: "확정", full: "확정 혜택", cls: "confirmed" },
+    first_come: { short: "선착순", full: "선착순", cls: "first" },
+    raffle: { short: "추첨", full: "추첨", cls: "raffle" },
+    unknown: { short: "확인 필요", full: "확인 필요", cls: "unknown" },
+  };
+  const CERT_ORDER = { confirmed: 0, first_come: 1, raffle: 2, unknown: 3 };
+
+  const certOf = (ev) => (ev && CERT[ev.certainty] ? ev.certainty : "unknown");
+  const certCls = (type) => (CERT[type] ? CERT[type].cls : "unknown");
+  const bestEvent = (evs) =>
+    (evs || []).slice().sort((a, b) => CERT_ORDER[certOf(a)] - CERT_ORDER[certOf(b)])[0] || null;
+
+  function eventFacts(ev) {
+    const benefits = Array.isArray(ev?.benefits) ? ev.benefits : [];
+    const methods = [...new Set(benefits.map((b) => b.method).filter(Boolean))];
+    const conditions = [...new Set(benefits.map((b) => b.condition).filter(Boolean))];
+    return { methods, conditions };
+  }
+
+  const state = { q: "", max: 30000, ev: "all", cert: "all", region: "", sort: "recommend", compare: new Set() };
 
   let DATA = null;
   let BY_ID = new Map();
@@ -40,6 +60,7 @@
     maxPrice: $("#maxPrice"),
     priceChips: $("#priceChips"),
     eventSeg: $("#eventSeg"),
+    certSeg: $("#certSeg"),
     region: $("#region"),
     sort: $("#sort"),
     resetBtn: $("#resetBtn"),
@@ -188,11 +209,22 @@
       const evs = REGION_EVENTS.get(it.regionCode);
       if (state.ev === "yes" && !evs) return false;
       if (state.ev === "no" && evs) return false;
+      if (state.cert !== "all") {
+        if (!evs) return false;
+        const sure = (e) => certOf(e) !== "raffle" && !(e.risks || []).includes("raffle");
+        if (state.cert === "confirmed" && !evs.some((e) => certOf(e) === "confirmed")) return false;
+        if (state.cert === "noraffle" && !evs.some(sure)) return false;
+      }
       if (q && !it.name.toLowerCase().includes(q) && !it.region.toLowerCase().includes(q)) return false;
       return true;
     });
 
     const byName = (a, b) => a.name.localeCompare(b.name, "ko");
+    const rankByRegion = new Map();
+    for (const [code, evs] of REGION_EVENTS) {
+      const best = bestEvent(evs);
+      rankByRegion.set(code, best ? CERT_ORDER[certOf(best)] : 9);
+    }
     switch (state.sort) {
       case "price_asc": filtered.sort((a, b) => a.price - b.price || byName(a, b)); break;
       case "price_desc": filtered.sort((a, b) => b.price - a.price || byName(a, b)); break;
@@ -200,9 +232,9 @@
       case "region": filtered.sort((a, b) => a.region.localeCompare(b.region, "ko") || byName(a, b)); break;
       default:
         filtered.sort((a, b) => {
-          const ea = REGION_EVENTS.has(a.regionCode) ? 1 : 0;
-          const eb = REGION_EVENTS.has(b.regionCode) ? 1 : 0;
-          if (ea !== eb) return eb - ea;
+          const ra = rankByRegion.get(a.regionCode) ?? 9;
+          const rb = rankByRegion.get(b.regionCode) ?? 9;
+          if (ra !== rb) return ra - rb;
           if (a.price !== b.price) return b.price - a.price;
           if (a.id !== b.id) return b.id - a.id;
           return byName(a, b);
@@ -221,22 +253,26 @@
       el.resultMeta.textContent = "조건을 바꿔 다시 찾아보세요.";
       return;
     }
-    let sum = 0, evCount = 0;
+    let sum = 0, evCount = 0, confirmedCount = 0;
     const prices = [];
     for (const it of filtered) {
       sum += it.price;
       prices.push(it.price);
-      if (REGION_EVENTS.has(it.regionCode)) evCount++;
+      const evs = REGION_EVENTS.get(it.regionCode);
+      if (evs) {
+        evCount++;
+        if (evs.some((e) => certOf(e) === "confirmed")) confirmedCount++;
+      }
     }
     prices.sort((a, b) => a - b);
     const median = prices[Math.floor(prices.length / 2)];
     el.resultMeta.innerHTML =
       `<span>중간값 ${nf.format(median)}P</span> · <span>평균 ${nf.format(Math.round(sum / n))}P</span> · ` +
-      `<span>이벤트 있는 상품 ${nf.format(evCount)}개</span>`;
+      `<span>이벤트 있는 상품 ${nf.format(evCount)}개</span> · <span>확정 혜택 상품 ${nf.format(confirmedCount)}개</span>`;
   }
 
   function isDirty() {
-    return !!(state.q || state.max !== 30000 || state.ev !== "all" || state.region);
+    return !!(state.q || state.max !== 30000 || state.ev !== "all" || state.cert !== "all" || state.region);
   }
 
   /* ── rendering ────────────────────────────────────────── */
@@ -277,14 +313,15 @@
 
   function buildCard(it) {
     const evs = REGION_EVENTS.get(it.regionCode) || [];
+    const best = bestEvent(evs);
     const picked = state.compare.has(it.id);
     const card = document.createElement("article");
     card.className = "card" + (picked ? " selected" : "");
     card.dataset.id = it.id;
 
-    const eventBadge = evs.length
-      ? `<button class="badge event" type="button" data-ev-open="${esc(it.regionCode)}" title="이벤트 내용 보기">
-           <svg class="ico"><use href="#i-spark"/></svg>이벤트 ${evs.length}
+    const eventBadge = best
+      ? `<button class="badge event cert-${certCls(certOf(best))}" type="button" data-ev-open="${esc(it.regionCode)}" title="이벤트 혜택 보기">
+           <svg class="ico"><use href="#i-spark"/></svg>${CERT[certOf(best)].short}${evs.length > 1 ? ` ${evs.length}` : ""}
          </button>`
       : "<span></span>";
 
@@ -300,6 +337,7 @@
       <div class="card-body">
         <p class="region"><svg class="ico"><use href="#i-pin"/></svg>${esc(it.region)}</p>
         <h3 class="name">${esc(it.name)}</h3>
+        ${best?.summary ? `<p class="ev-line" title="${esc(best.summary)}"><span class="ev-sum">${esc(best.summary)}</span></p>` : ""}
         <div class="price-row"><strong class="price">${nf.format(it.price)}<span>P</span></strong></div>
       </div>
       <div class="card-foot">
@@ -406,16 +444,41 @@
       add("", evs.length ? `<strong>${evs.length}건</strong>` : `<span class="cmp-none">없음</span>`);
     }
 
-    add("cmp-label", "혜택 내용");
+    add("cmp-label", "혜택<br>확정도");
+    for (const it of list) {
+      const evs = REGION_EVENTS.get(it.regionCode) || [];
+      if (!evs.length) { add("", `<span class="cmp-none">-</span>`); continue; }
+      add("", `<div class="cmp-certs">${evs.map((ev) =>
+        `<span class="badge cert ${certCls(certOf(ev))}">${CERT[certOf(ev)].short}</span>`).join("")}</div>`);
+    }
+
+    add("cmp-label", "혜택 요약");
+    for (const it of list) {
+      const best = bestEvent(REGION_EVENTS.get(it.regionCode));
+      add("", best?.summary ? `<p class="cmp-summary">${esc(best.summary)}</p>` : `<span class="cmp-none">혜택 정보 없음</span>`);
+    }
+
+    add("cmp-label", "받는 방법");
+    for (const it of list) {
+      const best = bestEvent(REGION_EVENTS.get(it.regionCode));
+      if (!best) { add("", `<span class="cmp-none">-</span>`); continue; }
+      const { methods, conditions } = eventFacts(best);
+      add("", `<div class="cmp-facts">
+        <span><b>방식</b>${esc(methods.join(" · ") || "확인 필요")}</span>
+        ${best.delivery ? `<span><b>지급</b>${esc(best.delivery)}</span>` : ""}
+        ${conditions.length ? `<span><b>조건</b>${esc(conditions.join(" · "))}</span>` : ""}
+      </div>`);
+    }
+
+    add("cmp-label", "이벤트<br>원문");
     for (const it of list) {
       const evs = REGION_EVENTS.get(it.regionCode) || [];
       if (!evs.length) { add("", `<span class="cmp-none">진행중 이벤트가 없습니다.</span>`); continue; }
       add("", evs.map((ev) => `
-        <div class="cmp-ev">
-          <strong>${esc(ev.name)}</strong>
-          <em>${esc(ev.start)} ~ ${esc(ev.end)}</em>
+        <details class="cmp-raw">
+          <summary><strong>${esc(ev.name)}</strong><em>${esc(ev.start)} ~ ${esc(ev.end)}</em></summary>
           <p>${esc(ev.body || "본문이 이미지로만 제공됩니다. 상세페이지에서 확인해 주세요.")}</p>
-        </div>`).join(""));
+        </details>`).join(""));
     }
 
     add("cmp-label", "상세");
@@ -434,6 +497,8 @@
   function renderCompareCards(list) {
     el.cmpBody.innerHTML = `<div class="cmp-cards">${list.map((it, idx) => {
       const evs = REGION_EVENTS.get(it.regionCode) || [];
+      const best = bestEvent(evs);
+      const { methods, conditions } = eventFacts(best);
       return `
         <article class="cmp-card">
           <div class="cmp-card-head">
@@ -457,13 +522,24 @@
             </div>
           </div>
           <div class="cmp-card-evs">
-            ${evs.length
-              ? evs.map((ev) => `
-                <div class="cmp-ev">
-                  <strong>${esc(ev.name)}</strong>
-                  <em>${esc(ev.start)} ~ ${esc(ev.end)}</em>
-                  <p>${esc(ev.body || "본문이 이미지로만 제공됩니다. 상세페이지에서 확인해 주세요.")}</p>
-                </div>`).join("")
+            ${best ? `
+              <div class="cmp-card-cert">${evs.map((ev) =>
+                `<span class="badge cert ${certCls(certOf(ev))}">${CERT[certOf(ev)].short}</span>`).join("")}</div>
+              <p class="cmp-summary">${esc(best.summary || "혜택 정보 없음")}</p>
+              <div class="cmp-facts">
+                <span><b>방식</b>${esc(methods.join(" · ") || "확인 필요")}</span>
+                ${best.delivery ? `<span><b>지급</b>${esc(best.delivery)}</span>` : ""}
+                ${conditions.length ? `<span><b>조건</b>${esc(conditions.join(" · "))}</span>` : ""}
+              </div>
+              <details class="cmp-raw">
+                <summary>이벤트 원문 ${evs.length}건</summary>
+                ${evs.map((ev) => `
+                  <div class="cmp-ev">
+                    <strong>${esc(ev.name)}</strong>
+                    <em>${esc(ev.start)} ~ ${esc(ev.end)}</em>
+                    <p>${esc(ev.body || "본문이 이미지로만 제공됩니다. 상세페이지에서 확인해 주세요.")}</p>
+                  </div>`).join("")}
+              </details>`
               : `<p class="cmp-none">진행중 이벤트가 없습니다.</p>`}
           </div>
           <a class="cmp-link" href="${detailURL(it.code)}" target="_blank" rel="noopener">
@@ -495,19 +571,48 @@
   function openEvents(regionCode) {
     const evs = REGION_EVENTS.get(regionCode) || [];
     if (!evs.length) return;
-    el.eventModalBody.innerHTML = evs.map((ev) => `
-      <div class="ev">
-        <span class="badge event"><svg class="ico"><use href="#i-spark"/></svg>진행중</span>
-        <h3>${esc(ev.name)}</h3>
-        <p class="ev-meta">
-          <span><svg class="ico"><use href="#i-pin"/></svg>${esc(ev.host || ev.region)}</span>
-          <span><svg class="ico"><use href="#i-calendar"/></svg>${esc(ev.start)} ~ ${esc(ev.end)}</span>
-        </p>
-        <div class="ev-body">${esc(ev.body || "본문이 이미지로만 제공됩니다. 상세페이지에서 확인해 주세요.")}</div>
-        <a class="ev-link" href="${BASE}/featured/eventDetail.html?pages=${encodeURIComponent(ev.id)}" target="_blank" rel="noopener">
-          이벤트 상세페이지 <svg class="ico"><use href="#i-external"/></svg>
-        </a>
-      </div>`).join("");
+    el.eventModalBody.innerHTML = `
+      <p class="ev-modal-note">지역 단위 이벤트입니다. 이 상품이 혜택 대상인지 상세페이지에서 확인하세요.</p>
+      ${evs.map((ev) => {
+        const k = certOf(ev);
+        const benefits = Array.isArray(ev.benefits) ? ev.benefits : [];
+        const { methods, conditions } = eventFacts(ev);
+        const body = ev.body || "본문이 이미지로만 제공됩니다. 상세페이지에서 확인해 주세요.";
+        return `
+        <div class="ev">
+          <div class="ev-top">
+            <span class="badge cert ${CERT[k].cls}">${CERT[k].full}</span>
+            ${ev.needsReview ? `<span class="badge warn">원문 확인 권장</span>` : ""}
+          </div>
+          <h3>${esc(ev.name)}</h3>
+          <p class="ev-meta">
+            <span><svg class="ico"><use href="#i-pin"/></svg>${esc(ev.host || ev.region)}</span>
+            <span><svg class="ico"><use href="#i-calendar"/></svg>${esc(ev.start)} ~ ${esc(ev.end)}</span>
+          </p>
+          <div class="ev-benefit">
+            <p class="ev-label">받을 수 있는 혜택</p>
+            <p class="ev-summary">${esc(ev.summary || "혜택 내용 확인 필요")}</p>
+            <div class="ev-facts">
+              <span><b>방식</b>${esc(methods.join(" · ") || "확인 필요")}</span>
+              ${ev.delivery ? `<span><b>지급</b>${esc(ev.delivery)}</span>` : ""}
+              ${conditions.length ? `<span><b>조건</b>${esc(conditions.join(" · "))}</span>` : ""}
+            </div>
+          </div>
+          ${benefits.length ? `<ul class="ev-list">${benefits.map((b) => `
+            <li>
+              <span class="mini cert ${certCls(b.type)}">${esc(b.method || "확인 필요")}</span>
+              <span class="ev-list-title">${esc(b.title)}</span>
+              ${b.condition ? `<em>${esc(b.condition)}</em>` : ""}
+            </li>`).join("")}</ul>` : ""}
+          <details class="ev-raw">
+            <summary>이벤트 원문 보기</summary>
+            <div class="ev-body">${esc(body)}</div>
+          </details>
+          <a class="ev-link" href="${BASE}/featured/eventDetail.html?pages=${encodeURIComponent(ev.id)}" target="_blank" rel="noopener">
+            이벤트 상세페이지 <svg class="ico"><use href="#i-external"/></svg>
+          </a>
+        </div>`;
+      }).join("")}`;
     openModal(el.eventModal);
   }
 
@@ -558,6 +663,15 @@
       if (!btn) return;
       state.ev = btn.dataset.ev;
       el.eventSeg.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+      applyFilters(true);
+      syncURL();
+    });
+
+    el.certSeg?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-cert]");
+      if (!btn) return;
+      state.cert = btn.dataset.cert;
+      el.certSeg.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
       applyFilters(true);
       syncURL();
     });
@@ -624,6 +738,7 @@
     el.region.value = state.region;
     el.sort.value = state.sort;
     el.eventSeg.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.ev === state.ev));
+    el.certSeg?.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.cert === state.cert));
     syncPriceUI();
   }
 
@@ -637,6 +752,7 @@
     state.q = "";
     state.max = 30000;
     state.ev = "all";
+    state.cert = "all";
     state.region = "";
     state.sort = "recommend";
     syncControls();
@@ -647,12 +763,23 @@
   /* ── CSV ──────────────────────────────────────────────── */
   function exportCSV() {
     if (!filtered.length) return toast("저장할 항목이 없어요");
-    const head = ["연번", "지역", "상품명", "포인트", "진행중이벤트", "이벤트명", "이벤트기간", "상세페이지"];
+    const head = [
+      "연번", "지역", "상품명", "포인트", "진행중이벤트",
+      "혜택확정도", "혜택요약", "받는방법", "지급방식", "조건",
+      "이벤트명", "이벤트기간", "상세페이지",
+    ];
     const rows = [head];
     filtered.forEach((it, i) => {
       const evs = REGION_EVENTS.get(it.regionCode) || [];
+      const best = bestEvent(evs);
+      const { methods, conditions } = eventFacts(best);
       rows.push([
         i + 1, it.region, it.name, it.price, evs.length ? "Y" : "N",
+        best ? CERT[certOf(best)].full : "",
+        best?.summary || "",
+        methods.join(" · "),
+        best?.delivery || "",
+        conditions.join(" · "),
         evs.map((e) => e.name).join(" / "),
         evs.map((e) => `${e.start}~${e.end}`).join(" / "),
         detailURL(it.code),
@@ -699,6 +826,7 @@
       state.max = Number.isFinite(v) && v >= 0 ? v : 30000;
     }
     if (["all", "yes", "no"].includes(p.get("ev"))) state.ev = p.get("ev");
+    if (["all", "noraffle", "confirmed"].includes(p.get("cert"))) state.cert = p.get("cert");
     if (p.has("region")) state.region = p.get("region") || "";
     const sorts = ["recommend", "price_asc", "price_desc", "name", "region"];
     if (sorts.includes(p.get("sort"))) state.sort = p.get("sort");
@@ -709,6 +837,7 @@
     if (state.q) p.set("q", state.q);
     if (state.max !== 30000) p.set("max", String(state.max));
     if (state.ev !== "all") p.set("ev", state.ev);
+    if (state.cert !== "all") p.set("cert", state.cert);
     if (state.region) p.set("region", state.region);
     if (state.sort !== "recommend") p.set("sort", state.sort);
     const qs = p.toString();

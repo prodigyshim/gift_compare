@@ -1,0 +1,995 @@
+{
+  "6186": {
+    "bodyHash": "e3b0c44298fc1c14",
+    "certainty": "unknown",
+    "risks": [],
+    "summary": "이벤트 혜택 미표기",
+    "delivery": "",
+    "benefits": [],
+    "needsReview": true
+  },
+  "6175": {
+    "bodyHash": "e3b0c44298fc1c14",
+    "certainty": "unknown",
+    "risks": [],
+    "summary": "네이버페이 2만원권 (방식 미표기)",
+    "delivery": "",
+    "benefits": [],
+    "needsReview": true
+  },
+  "6168": {
+    "bodyHash": "e3b0c44298fc1c14",
+    "certainty": "unknown",
+    "risks": [],
+    "summary": "네이버페이 2만원 (방식 미표기)",
+    "delivery": "",
+    "benefits": [],
+    "needsReview": true
+  },
+  "6135": {
+    "bodyHash": "e3b0c44298fc1c14",
+    "certainty": "unknown",
+    "risks": [],
+    "summary": "네이버페이 1만원 (방식 미표기)",
+    "delivery": "",
+    "benefits": [],
+    "needsReview": true
+  },
+  "6060": {
+    "bodyHash": "e3b0c44298fc1c14",
+    "certainty": "unknown",
+    "risks": [],
+    "summary": "이벤트 혜택 미표기",
+    "delivery": "",
+    "benefits": [],
+    "needsReview": true
+  },
+  "6076": {
+    "bodyHash": "e3b0c44298fc1c14",
+    "certainty": "unknown",
+    "risks": [],
+    "summary": "이벤트 혜택 미표기",
+    "delivery": "",
+    "benefits": [],
+    "needsReview": true
+  },
+  "6006": {
+    "bodyHash": "e3b0c44298fc1c14",
+    "certainty": "unknown",
+    "risks": [],
+    "summary": "이벤트 혜택 미표기",
+    "delivery": "",
+    "benefits": [],
+    "needsReview": true
+  },
+  "5906": {
+    "bodyHash": "e3b0c44298fc1c14",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "네이버페이 (선착순 300명, 금액 미표기)",
+    "delivery": "",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": true
+  },
+  "6161": {
+    "bodyHash": "420503904f866b0b",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "네이버페이 (선착순 200명, 금액 미표기)",
+    "delivery": "",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": true
+  },
+  "5985": {
+    "bodyHash": "aafc1988494b6256",
+    "certainty": "unknown",
+    "risks": [],
+    "summary": "네이버페이·모바일상품권 2만원 (방식 미표기)",
+    "delivery": "",
+    "benefits": [],
+    "needsReview": true
+  },
+  "6003": {
+    "bodyHash": "a487112e5c82bc21",
+    "certainty": "unknown",
+    "risks": [],
+    "summary": "네이버페이 포인트 (금액·방식 미표기)",
+    "delivery": "",
+    "benefits": [],
+    "needsReview": true
+  },
+  "6148": {
+    "bodyHash": "ea78c42342abf656",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "울진사랑카드 2만원 추가 지급 (매일 선착순 300명)",
+    "delivery": "자동 지급",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "울진사랑카드 2만원 추가 지급",
+        "method": "선착순",
+        "condition": "울진사랑카드 3만원 이상 주문"
+      }
+    ],
+    "needsReview": false
+  },
+  "6160": {
+    "bodyHash": "e6aa168568facff9",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "네이버페이 2만원 (예산 소진 시까지)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 2만원",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6048": {
+    "bodyHash": "28b0afd7cc604f15",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "네이버페이 1만원 교환권 (선착순 500명)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 1만원 교환권",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6050": {
+    "bodyHash": "5fb83cd17de81af8",
+    "certainty": "confirmed",
+    "risks": [],
+    "summary": "사이소몰 모바일 상품권 2만원",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "사이소몰 모바일 상품권 2만원",
+        "method": "전원",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6140": {
+    "bodyHash": "faf3d72f28f97961",
+    "certainty": "confirmed",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "안동간고등어 1팩 증량 · 안동사랑상품권 2만원 (추첨 51명)",
+    "delivery": "택배 · 문자/등기",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "안동간고등어 180g 1팩 추가 증정",
+        "method": "전원",
+        "condition": "안동간고등어 10팩 주문"
+      },
+      {
+        "type": "raffle",
+        "title": "안동사랑상품권 2만원",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6189": {
+    "bodyHash": "8c2b6a8dcc3ce948",
+    "certainty": "confirmed",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "전주쌀 4kg (전원) · 네이버페이 1만원 (매일 선착순 200명)",
+    "delivery": "택배 · 문자",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "전주쌀 4kg",
+        "method": "전원",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "first_come",
+        "title": "네이버페이 1만원",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6178": {
+    "bodyHash": "35364bfbb2d76ac9",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "네이버페이 2만원 (1,000명)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 2만원",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6192": {
+    "bodyHash": "c759fa3a148d6491",
+    "certainty": "confirmed",
+    "risks": [],
+    "summary": "어성초 한돈 증량 (삼겹살·목살 총 1.2kg)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "어성초 한돈 증량 (총 1.2kg)",
+        "method": "전원",
+        "condition": "이벤트 답례품 선택"
+      }
+    ],
+    "needsReview": false
+  },
+  "6163": {
+    "bodyHash": "d2728d141c8bbbfe",
+    "certainty": "confirmed",
+    "risks": [],
+    "summary": "인기 답례품 증량 (한돈·쌀·김 등)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "인기 답례품 역대급 증량",
+        "method": "전원",
+        "condition": "이벤트 대상 답례품 선택"
+      }
+    ],
+    "needsReview": false
+  },
+  "6162": {
+    "bodyHash": "16f2096221edf5cd",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "서천군 답례품 증량 (한돈 1.5kg 등)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "서천군 답례품 증량",
+        "method": "선착순",
+        "condition": "이벤트 답례품 소진 시까지"
+      }
+    ],
+    "needsReview": false
+  },
+  "6164": {
+    "bodyHash": "9b400f837ebd5ebc",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "용운축산 삼겹살 2kg 증량 (선착순 300명)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "용운축산 삼겹살 2kg",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6057": {
+    "bodyHash": "f4aa013178fc1978",
+    "certainty": "confirmed",
+    "risks": [],
+    "summary": "답례품 중량 보증 (떡갈비 28개 등)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "답례품 중량 보증",
+        "method": "전원",
+        "condition": "대상 답례품 주문"
+      }
+    ],
+    "needsReview": false
+  },
+  "6180": {
+    "bodyHash": "0554d6d9c305c35b",
+    "certainty": "confirmed",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "1만원 커피쿠폰 (전원) · 강원 횡성한우 10만원 (1명 추첨)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "1만원 커피쿠폰",
+        "method": "전원",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "raffle",
+        "title": "강원 횡성한우 10만원 상당",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6198": {
+    "bodyHash": "061c7acbb67d607c",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "GIVE TOUR 체험 (선착순 20명) · 체험형 답례품 1+1",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "GIVE TOUR 체험",
+        "method": "선착순",
+        "condition": "20만원 이상 기부"
+      },
+      {
+        "type": "first_come",
+        "title": "체험형 답례품 1+1",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6185": {
+    "bodyHash": "68ee9369ca91e456",
+    "certainty": "first_come",
+    "risks": [
+      "first_come",
+      "raffle"
+    ],
+    "summary": "베이커리 모바일 금액권 (선착순 1,000명) · 영덕대게 (추첨 10명)",
+    "delivery": "문자/카카오톡 · 택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "베이커리 모바일 금액권 2만원",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "raffle",
+        "title": "영덕대게",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6196": {
+    "bodyHash": "dae6a2491a2cbbe3",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "네이버페이 2만원 추가 증정 (선착순 200명)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 2만원 추가 증정",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6169": {
+    "bodyHash": "e3b0c44298fc1c14",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "네이버페이 1만원 (추첨) · 답례품 추가 증정",
+    "delivery": "",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "네이버페이 1만원",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6119": {
+    "bodyHash": "b7fc31bb79c46d36",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "3만원 상당 농·수·축산물 (추첨 230명)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "3만원 상당 농·수·축산물",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6151": {
+    "bodyHash": "a20f2846219f99e7",
+    "certainty": "first_come",
+    "risks": [
+      "first_come",
+      "raffle"
+    ],
+    "summary": "한돈 삼겹살 600g (선착순 250명) · 우아한 설기 6종 (추첨 50명)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "한돈 동충하초 삼겹살 600g",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "raffle",
+        "title": "우아한 설기 6종",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6125": {
+    "bodyHash": "cd887f26416d1bef",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "청원생명쌀·한돈·빵 세트 중 1종 (추첨 200명)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "청원생명쌀·한돈·빵 세트 중 1종",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6093": {
+    "bodyHash": "91bd4338b964a3bb",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "안성쌀 2kg 추가 증정 (선착순 1,000명)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "안성쌀 2kg 추가 증정",
+        "method": "선착순",
+        "condition": "안성쌀 10kg 답례품 신청"
+      }
+    ],
+    "needsReview": false
+  },
+  "6091": {
+    "bodyHash": "3c57e59d02dc7213",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "햅쌀 4kg (선착순 1,000명)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "햅쌀 4kg",
+        "method": "선착순",
+        "condition": "10만원 이상 기부 후 답례품 주문"
+      }
+    ],
+    "needsReview": false
+  },
+  "6002": {
+    "bodyHash": "bddf5a3053390e62",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "2027 꿈돌이 탁상캘린더 (경품 소진 시까지)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "2027 꿈돌이 탁상캘린더",
+        "method": "선착순",
+        "condition": "10만원 이상 기부 후 별도 신청"
+      }
+    ],
+    "needsReview": false
+  },
+  "5955": {
+    "bodyHash": "224e524e563582fb",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "롯데리조트 부여 2인실 숙박권 (선착순 50명)",
+    "delivery": "",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "롯데리조트 부여 2인실 숙박권",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "5957": {
+    "bodyHash": "d83d59f2b57ff898",
+    "certainty": "first_come",
+    "risks": [
+      "first_come",
+      "raffle"
+    ],
+    "summary": "네이버페이 1만원 (선착순 250명) · 네이버페이 5만원 (추첨 10명)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 1만원",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "raffle",
+        "title": "네이버페이 5만원",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "5856": {
+    "bodyHash": "c4037c113c21a929",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "이벤트 대상 답례품 추가 증정 (예산 소진 시까지)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "이벤트 대상 답례품 추가 증정",
+        "method": "선착순",
+        "condition": "10만원 이상 기부 후 대상 답례품 구매"
+      }
+    ],
+    "needsReview": false
+  },
+  "5832": {
+    "bodyHash": "50322af0d7a8528d",
+    "certainty": "confirmed",
+    "risks": [],
+    "summary": "신한카드 결제대금 13만원 환급",
+    "delivery": "",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "신한카드 결제대금 13만원 환급",
+        "method": "전원",
+        "condition": "신한카드로 13만원 이상 결제"
+      }
+    ],
+    "needsReview": false
+  },
+  "6166": {
+    "bodyHash": "d3c55558f7a62d5e",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "네이버페이 2만원 · 거창군 답례품 랜덤 (각 100명 추첨)",
+    "delivery": "문자 · 택배",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "네이버페이 2만원",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "raffle",
+        "title": "거창군 답례품 랜덤",
+        "method": "추첨",
+        "condition": "특정사업 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6130": {
+    "bodyHash": "c125e94d21272829",
+    "certainty": "confirmed",
+    "risks": [],
+    "summary": "산천어축제 얼음광장 티켓 2매",
+    "delivery": "현장/문자",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "산천어축제 얼음광장 티켓 2매",
+        "method": "전원",
+        "condition": "10만원 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6095": {
+    "bodyHash": "89f9673fbba4dc80",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "조아용 탁상달력 + 머그컵 세트 (추첨 100명)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "조아용 탁상달력 + 머그컵 세트",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6092": {
+    "bodyHash": "bb58a70a94f6971d",
+    "certainty": "confirmed",
+    "risks": [],
+    "summary": "네이버페이 2만원",
+    "delivery": "카카오톡 · 문자",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "네이버페이 2만원",
+        "method": "전원",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6085": {
+    "bodyHash": "a7605c1683894f16",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "네이버페이 1만~5만원권 (추첨 500명)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "네이버페이 1만~5만원권",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6073": {
+    "bodyHash": "7e0c27b2f5f98ee4",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "3만원 상당 삼척시 대표 답례품 (추첨 50명)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "3만원 상당 삼척시 대표 답례품",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6159": {
+    "bodyHash": "3e84d6c424bd7cbe",
+    "certainty": "confirmed",
+    "risks": [],
+    "summary": "네이버페이 1만원권 (전원 증정)",
+    "delivery": "카카오톡 · 문자",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "네이버페이 1만원권",
+        "method": "전원",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6082": {
+    "bodyHash": "791181953eb7f79e",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "대상 답례품 추가 증정 (품목별 주문순 100명)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "대상 답례품 추가 증정",
+        "method": "선착순",
+        "condition": "10만원 이상 기부 후 대상 답례품 선택"
+      }
+    ],
+    "needsReview": false
+  },
+  "5053": {
+    "bodyHash": "2b46edf25431ba82",
+    "certainty": "first_come",
+    "risks": [
+      "first_come",
+      "raffle"
+    ],
+    "summary": "웰로 다이어리 증정 (소진 시까지) · 주간 경품 추첨",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "2027 카카오프렌즈 다이어리",
+        "method": "선착순",
+        "condition": "웰로로 기부"
+      },
+      {
+        "type": "raffle",
+        "title": "리조트 숙박권·답례품 1+1·네이버페이 1만원",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6195": {
+    "bodyHash": "0d10f6e85cbb31dd",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "네이버페이 포인트 2만원 (선착순 2,000명) · 인기 답례품 1만원 추가 증정",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 포인트 2만원",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "first_come",
+        "title": "인기 답례품 1만원 추가 증정",
+        "method": "선착순",
+        "condition": "10만원 이상 기부 후 대상 답례품 선택"
+      }
+    ],
+    "needsReview": false
+  },
+  "5975": {
+    "bodyHash": "6614fd210f04e254",
+    "certainty": "confirmed",
+    "risks": [],
+    "summary": "네이버페이 1만5천원 추가 지급",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "네이버페이 1만5천원",
+        "method": "전원",
+        "condition": "지정기부 10만원 이상"
+      }
+    ],
+    "needsReview": false
+  },
+  "6201": {
+    "bodyHash": "31fe63cbae2d4a23",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "네이버페이 1만원 모바일 상품권 (기부 순번 5의 배수)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 1만원 모바일 상품권",
+        "method": "선착순",
+        "condition": "10만원 이상 기부, 기부 순번 5의 배수"
+      }
+    ],
+    "needsReview": false
+  },
+  "6203": {
+    "bodyHash": "028fc83feaa2a6af",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "추가 3만원 경품 (당첨확률 이벤트)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "추가 3만원 경품",
+        "method": "추첨",
+        "condition": "특정사업 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6123": {
+    "bodyHash": "1534635cdb46daa5",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "네이버페이 1만원 (매일 선착순 100명) · 꾸러미 답례품",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 1만원",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6147": {
+    "bodyHash": "34084e5c4969d591",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "네이버페이 1만원 + 햅쌀 1kg (예산 소진 시까지)",
+    "delivery": "문자 · 택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 1만원 + 햅쌀 1kg",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6158": {
+    "bodyHash": "3e29fabf4fcb3517",
+    "certainty": "first_come",
+    "risks": [
+      "first_come",
+      "raffle"
+    ],
+    "summary": "네이버페이 1만원권 (선착순 500명) · 흑돼지·사과 추가 증정 (추첨)",
+    "delivery": "문자 · 택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 1만원권",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "raffle",
+        "title": "흑돼지 실속세트·지리산황금사과",
+        "method": "추첨",
+        "condition": "10만원 이상 기부 후 답례품 주문"
+      }
+    ],
+    "needsReview": false
+  },
+  "6109": {
+    "bodyHash": "347bbb1b86d4bd2a",
+    "certainty": "confirmed",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "배달의민족 1만원 쿠폰 (전원) · 의성 특산품 (추첨 60명)",
+    "delivery": "문자 · 택배",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "배달의민족 1만원 쿠폰",
+        "method": "전원",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "raffle",
+        "title": "의성사과·쌀·김치 중 1종",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "5396": {
+    "bodyHash": "b47673ddeeb9e8c7",
+    "certainty": "first_come",
+    "risks": [
+      "first_come",
+      "raffle"
+    ],
+    "summary": "오대쌀 4kg (선착순 100명) · 네이버페이 1만원 (추첨 200명)",
+    "delivery": "문자 · 택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "하늘내린 오대쌀 4kg",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "raffle",
+        "title": "네이버페이 1만원",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  }
+}

@@ -55,7 +55,7 @@
     <div class="hero-copy">
       <p class="eyebrow"><span class="live-dot"></span><span id="eyebrowText">고향사랑e음 답례품 전체 목록</span></p>
       <h1>조건으로 고르고,<br><span class="hl">나란히 놓고</span> 비교하세요.</h1>
-      <p class="lede">포인트 · 지역 · 진행중 이벤트를 한 화면에서. 직장인 10만원 기부 기준 <strong>3만P 이하</strong>를 기본으로 보여드립니다.</p>
+      <p class="lede">포인트 · 지역 · 이벤트 혜택을 한 화면에서. 직장인 10만원 기부 기준 <strong>3만P 이하</strong>를 기본으로 보여드립니다.</p>
     </div>
     <div class="hero-stats" aria-label="요약">
       <div class="stat"><span id="statItems">–</span><small>전체 답례품</small></div>
@@ -101,7 +101,7 @@
         </label>
       </div>
 
-      <div class="filter-group">
+      <div class="filter-group event-group">
         <span class="filter-label">이벤트</span>
         <div class="segmented" id="eventSeg">
           <button type="button" data-ev="all" class="active">전체</button>
@@ -110,8 +110,23 @@
         </div>
       </div>
 
+      <div class="filter-group cert-group">
+        <span class="filter-label">혜택</span>
+        <div class="segmented" id="certSeg">
+          <button type="button" data-cert="all" class="active">전체</button>
+          <button type="button" data-cert="noraffle">추첨 제외</button>
+          <button type="button" data-cert="confirmed">확정만</button>
+        </div>
+      </div>
+
       <button class="btn ghost sm reset" id="resetBtn" type="button" hidden>필터 초기화</button>
     </div>
+
+    <p class="filter-note">
+      <span class="cert-dot confirmed"></span>확정 = 조건 충족 시 전원 지급
+      <span class="cert-dot first"></span>선착순 = 인원·예산 소진 시 마감
+      <span class="cert-dot raffle"></span>추첨 = 당첨 필요
+    </p>
   </section>
 
   <section class="results-head">
