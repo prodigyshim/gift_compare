@@ -42,6 +42,7 @@
   let DATA = null;
   let BY_ID = new Map();
   let REGION_EVENTS = new Map();
+  let REGION_TEXT = new Map();
   let filtered = [];
   let rendered = 0;
   let io = null;
@@ -132,6 +133,16 @@
         REGION_EVENTS.get(ev.regionCode).push(ev);
       }
 
+      // 검색이 상품명·지역명뿐 아니라 이벤트 혜택 내용까지 찾도록 색인한다.
+      REGION_TEXT = new Map();
+      for (const [code, evs] of REGION_EVENTS) {
+        const text = evs.map((ev) => [
+          ev.name, ev.host, ev.summary, ev.delivery,
+          ...(ev.benefits || []).flatMap((b) => [b.title, b.method, b.condition]),
+        ].filter(Boolean).join(" ")).join(" ").toLowerCase();
+        REGION_TEXT.set(code, text);
+      }
+
       state.compare = new Set([...state.compare].filter((id) => BY_ID.has(id)));
 
       el.statItems.textContent = nf.format(d.counts.items);
@@ -217,7 +228,8 @@
         if (state.cert === "confirmed" && !evs.some((e) => certOf(e) === "confirmed")) return false;
         if (state.cert === "noraffle" && !evs.some(sure)) return false;
       }
-      if (q && !it.name.toLowerCase().includes(q) && !it.region.toLowerCase().includes(q)) return false;
+      if (q && !it.name.toLowerCase().includes(q) && !it.region.toLowerCase().includes(q)
+        && !(REGION_TEXT.get(it.regionCode) || "").includes(q)) return false;
       return true;
     });
 

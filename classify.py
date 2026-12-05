@@ -51,8 +51,8 @@ BRAND = (
     r"스타벅스|올리브영|카카오\s*페이|카카오페이|이마트|신세계|"
     r"CU|GS25|베이커리|화순팜|구미팜|울진사랑카드|안동사랑상품권|"
     r"사랑상품권|지역화폐|모바일\s*쿠폰|모바일\s*상품권|모바일\s*금액권|"
-    r"상품권|금액권|쿠폰|포인트|마일리지|캐시백|이용권|기프티콘|"
-    r"숙박권|입장권|티켓"
+    r"상품권|금액권|쿠폰|포인트|마일리지|캐시백|이용권|기프티콘|교환권|"
+    r"숙박권|입장권|티켓|구글\s*플레이"
 )
 PRODUCT = (
     r"한우|한돈|삼겹살|목살|앞다리살|양지|불고기|등심|쌀|사과|딸기|"
@@ -69,7 +69,8 @@ QUANTITY = (
 
 BENEFIT_HINT = re.compile(
     r"증정|지급|제공|드립|쿠폰|상품권|금액권|포인트|마일리지|캐시백|"
-    r"이용권|기프티콘|티켓|상품|경품|선물|증량|추가|1\+1|할인|적립|배송|발송"
+    r"이용권|기프티콘|티켓|상품|경품|선물|증량|추가|1\+1|할인|적립|배송|발송|"
+    r"교환권|네이버\s*페이|카카오\s*페이|페이"
 )
 BASE_RE = re.compile(
     r"세액\s*공제|기본\s*혜택|기부금(?:액)?의\s*\d+\s*%|"
@@ -86,6 +87,11 @@ NOISE_RE = re.compile(
     r"확인\s*부탁|주의|유의|어렵|불가|제외|지연|문의|참여\s*방법|"
     r"기부\s*방법|신청\s*방법|바로가기|클릭|링크"
 )
+GIVEAWAY_RE = re.compile(
+    rf"(?:{PRODUCT})[^.\n]{{0,20}}(?:{QUANTITY})|"
+    rf"(?:{QUANTITY})[^.\n]{{0,20}}(?:{PRODUCT})"
+)
+GIVEAWAY_SKIP_RE = re.compile(r"용량|중량|규격|원산지|보관|유통기한|구성|성분|영양")
 NARRATIVE_RE = re.compile(
     r"습니다|합니다|됩니다|주세요|바랍니다|부탁|안내|확인|경우|제외|"
     r"어렵|지연|폐기|재발송|유의|문의|방법|드립니다|드려요"
@@ -264,6 +270,13 @@ def is_noise(clause: str) -> bool:
     return False
 
 
+def is_giveaway_clause(clause: str) -> bool:
+    """'백미 4kg', '벌꿀 500g'처럼 수량이 붙은 증정품도 혜택으로 본다."""
+    if len(clause) > 70 or GIVEAWAY_SKIP_RE.search(clause):
+        return False
+    return bool(GIVEAWAY_RE.search(clause))
+
+
 def expand_span(text: str, start: int, end: int) -> str:
     while start > 0 and text[start - 1] not in " \t\n,.;:()[]{}<>/|":
         start -= 1
@@ -305,7 +318,8 @@ def clean_core(title: str) -> str:
             "",
             text,
         )
-        text = re.sub(r"\s*(?:을|를|이|가|은|는|으로|로)\s*$", "", text)
+        text = re.sub(r"\s*(?:을|를|가|은|는|으로|로)\s*$", "", text)
+    text = re.sub(r"\s*(?:와|과|및|와\s*함께|과\s*함께)\s*$", "", text)
     text = re.sub(r"\s+", " ", text).strip(" ,.;:·-–—|/()[]{} ")
     if len(text) > 48:
         text = text[:46].rstrip() + "…"
@@ -394,11 +408,12 @@ def extract_delivery(text: str) -> str:
 
 def nearest_methods(clauses: list[str], index: int) -> set[str]:
     for distance in range(1, 4):
+        found: set[str] = set()
         for j in (index - distance, index + distance):
             if 0 <= j < len(clauses):
-                methods = detect_methods(clauses[j])
-                if methods:
-                    return methods
+                found |= detect_methods(clauses[j])
+        if found:
+            return found
     return set()
 
 
@@ -432,7 +447,7 @@ def classify_event(
     for i, clause in enumerate(clauses):
         if is_noise(clause) or is_base_only(clause):
             continue
-        if not BENEFIT_HINT.search(clause):
+        if not BENEFIT_HINT.search(clause) and not is_giveaway_clause(clause):
             continue
 
         title = extract_core_title(clause)
@@ -459,6 +474,7 @@ def classify_event(
             if method not in METHOD_LABEL:
                 continue
             key = re.sub(r"[^가-힣0-9]", "", title)
+            key = re.sub(r"만원권", "만원", key)
             if not key:
                 continue
             if key in seen:
@@ -496,7 +512,7 @@ def classify_event(
     # Merge duplicate titles that came from different methods.
     merged: dict[str, dict[str, Any]] = {}
     for benefit in benefits:
-        key = re.sub(r"[^가-힣0-9]", "", benefit["title"])
+        key = re.sub(r"[^가-힣0-9]", "", benefit["title"]).replace("만원권", "만원")
         if not key:
             continue
         if key not in merged:
@@ -516,6 +532,7 @@ def classify_event(
         methods = benefit.pop("_methods", {benefit["type"]})
         benefit.pop("_score", None)
         ordered = [m for m in ("confirmed", "first_come", "raffle") if m in methods]
+        benefit["methods"] = ordered
         if ordered:
             benefit["type"] = ordered[0]
             benefit["method"] = " + ".join(METHOD_LABEL[m] for m in ordered)
@@ -535,6 +552,7 @@ def classify_event(
         }
 
     types = {b["type"] for b in benefits}
+    types |= {m for b in benefits for m in b.get("methods", [])}
     if "confirmed" in types:
         certainty = "confirmed"
     elif "first_come" in types:
@@ -556,10 +574,13 @@ def classify_event(
     )
 
     summary_titles: list[str] = []
+    summary_keys: set[str] = set()
     for benefit in benefits:
         title = benefit["title"]
-        if title in summary_titles:
+        key = re.sub(r"[^가-힣0-9]", "", title).replace("만원권", "만원")
+        if key in summary_keys:
             continue
+        summary_keys.add(key)
         summary_titles.append(title)
         if len(summary_titles) == 2:
             break

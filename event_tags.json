@@ -337,7 +337,7 @@
     "needsReview": false
   },
   "6180": {
-    "bodyHash": "0554d6d9c305c35b",
+    "bodyHash": "75b928cf0597a262",
     "certainty": "confirmed",
     "risks": [
       "raffle"
@@ -864,24 +864,6 @@
     ],
     "needsReview": false
   },
-  "6203": {
-    "bodyHash": "028fc83feaa2a6af",
-    "certainty": "raffle",
-    "risks": [
-      "raffle"
-    ],
-    "summary": "추가 3만원 경품 (당첨확률 이벤트)",
-    "delivery": "문자",
-    "benefits": [
-      {
-        "type": "raffle",
-        "title": "추가 3만원 경품",
-        "method": "추첨",
-        "condition": "특정사업 기부"
-      }
-    ],
-    "needsReview": false
-  },
   "6123": {
     "bodyHash": "1534635cdb46daa5",
     "certainty": "first_come",
@@ -988,6 +970,250 @@
         "title": "네이버페이 1만원",
         "method": "추첨",
         "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6187": {
+    "bodyHash": "c732c8e1b857b94e",
+    "certainty": "confirmed",
+    "risks": [],
+    "summary": "네이버페이 2만원 · 마한지 수제양념돼지갈비 1+1",
+    "delivery": "문자 · 택배",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "네이버페이 2만원",
+        "method": "전원",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "confirmed",
+        "title": "마한지 수제양념돼지갈비 1+1",
+        "method": "전원",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6184": {
+    "bodyHash": "390530250390d0a2",
+    "certainty": "confirmed",
+    "risks": [],
+    "summary": "투썸플레이스 모바일 쿠폰 2만원 (후기 작성)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "confirmed",
+        "title": "투썸플레이스 모바일 쿠폰 2만원",
+        "method": "전원",
+        "condition": "10만원 이상 기부 후 답례품 후기 작성"
+      }
+    ],
+    "needsReview": false
+  },
+  "6139": {
+    "bodyHash": "f7c4426be6f591e0",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "기아 유니폼 경품 (100명 추첨) · 네이버페이 2만원 추가 증정",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "기아 유니폼 경품",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "raffle",
+        "title": "네이버페이 2만원",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "5779": {
+    "bodyHash": "8319cb22e5ca7994",
+    "certainty": "first_come",
+    "risks": [
+      "first_come",
+      "raffle"
+    ],
+    "summary": "선택형 쿠폰 1만원 (선착순 1,000명) · 추가 1만원 (추첨 250명)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "선택형 쿠폰 1만원",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "raffle",
+        "title": "선택형 쿠폰 추가 1만원",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6105": {
+    "bodyHash": "967974ae1d07e812",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "네이버페이 포인트 1만~10만원권 (추첨 69명)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "네이버페이 포인트 1만~10만원권",
+        "method": "추첨",
+        "condition": "10만원 이상 기부 · 타지역 주민"
+      }
+    ],
+    "needsReview": false
+  },
+  "6086": {
+    "bodyHash": "c181d025f3935083",
+    "certainty": "first_come",
+    "risks": [
+      "first_come",
+      "raffle"
+    ],
+    "summary": "네이버페이 포인트 1만원권 (선착순 700명) · 강화 한우세트 (추첨 15명)",
+    "delivery": "문자 · 택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 포인트 1만원권",
+        "method": "선착순",
+        "condition": "10만원 이상 기부 · 문자 수신 동의 · 타지역 주민"
+      },
+      {
+        "type": "raffle",
+        "title": "강화 한우세트",
+        "method": "추첨",
+        "condition": "10만원 이상 기부 · 문자 수신 동의 · 타지역 주민"
+      }
+    ],
+    "needsReview": false
+  },
+  "5876": {
+    "bodyHash": "1a01f9db5d5e32d7",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "포항 과메기 야채세트 (100명 추첨)",
+    "delivery": "택배",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "포항 과메기 야채세트",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "5719": {
+    "bodyHash": "63a652ccfeddd9f1",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "네이버페이 쿠폰 5,000원 (예산 소진 시까지) · 답례품 추가 증정",
+    "delivery": "문자 · 택배",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 쿠폰 5,000원",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      },
+      {
+        "type": "first_come",
+        "title": "답례품 추가 증정",
+        "method": "선착순",
+        "condition": "대상 답례품 주문"
+      }
+    ],
+    "needsReview": false
+  },
+  "6104": {
+    "bodyHash": "0e0d936fa9c6b4ea",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "모바일 쿠폰 1만원 (선착순 300명)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "모바일 쿠폰 1만원",
+        "method": "선착순",
+        "condition": "10만원 이상 기부 · 문자 수신 동의"
+      }
+    ],
+    "needsReview": false
+  },
+  "6167": {
+    "bodyHash": "59d9a3bbffa85f57",
+    "certainty": "first_come",
+    "risks": [
+      "first_come"
+    ],
+    "summary": "네이버페이 2만원 쿠폰 (선착순 250명)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "first_come",
+        "title": "네이버페이 2만원 쿠폰",
+        "method": "선착순",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6134": {
+    "bodyHash": "1f6089d030c3061a",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "배달의민족 2만원권 쿠폰 (100명 추첨)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "배달의민족 2만원권 쿠폰",
+        "method": "추첨",
+        "condition": "10만원 이상 기부"
+      }
+    ],
+    "needsReview": false
+  },
+  "6171": {
+    "bodyHash": "95197e5023e1c582",
+    "certainty": "raffle",
+    "risks": [
+      "raffle"
+    ],
+    "summary": "구미팜 이용권 2만원 (추첨 50명)",
+    "delivery": "문자",
+    "benefits": [
+      {
+        "type": "raffle",
+        "title": "구미팜 이용권 2만원",
+        "method": "추첨",
+        "condition": "10만원 이상 기부 · 문자 수신 동의"
       }
     ],
     "needsReview": false
