@@ -1,0 +1,4 @@
+platform: macOS-26.7.2-arm64-arm-64bit
+DNS: 152.99.104.6
+https: FAIL ConnectTimeout: HTTPSConnectionPool(host='ilovegohyang.go.kr', port=443): Max retries exceeded with url: /api/item/list/list-new?page=1&itemsPerPage=3 (Caused by ConnectTimeoutError(<HTTPSConnection(host='ilovegohyang.go.kr', port=443) at 0x103acaff0>, 'Connection to ilovegohyang.go.kr timed out. (connect timeout=15)')) (15.0s)
+http: FAIL ConnectTimeout: HTTPConnectionPool(host='ilovegohyang.go.kr', port=80): Max retries exceeded with url: /api/item/list/list-new?page=1&itemsPerPage=3 (Caused by ConnectTimeoutError(<HTTPConnection(host='ilovegohyang.go.kr', port=80) at 0x104dfb230>, 'Connection to ilovegohyang.go.kr timed out. (connect timeout=15)')) (15.0s)
