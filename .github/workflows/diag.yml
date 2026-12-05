@@ -10,37 +10,24 @@ permissions:
 
 jobs:
   diag:
-    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Probe
-        run: |
-          python - <<'PY'
-          import socket, time, requests
-          lines = []
-          for host in ["ilovegohyang.go.kr", "www.ilovegohyang.go.kr"]:
-              try:
-                  infos = socket.getaddrinfo(host, 443)
-                  lines.append(f"DNS {host}: " + ", ".join(sorted({i[4][0] for i in infos})))
-              except Exception as exc:
-                  lines.append(f"DNS {host}: FAIL {type(exc).__name__}: {exc}")
-          url = "https://ilovegohyang.go.kr/api/item/list/list-new"
-          for attempt in (1, 2):
-              t = time.time()
-              try:
-                  r = requests.get(url, params={"page": 1, "itemsPerPage": 3},
-                                   headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"},
-                                   timeout=20)
-                  lines.append(f"GET {attempt}: {r.status_code} {time.time()-t:.1f}s {r.text[:200]}")
-              except Exception as exc:
-                  lines.append(f"GET {attempt}: FAIL {type(exc).__name__}: {exc} ({time.time()-t:.1f}s)")
-          open("diagnostics.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
-          print("\n".join(lines))
-          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python probe_api.py
       - name: Commit diagnostics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add diagnostics.txt
-          git commit -m "chore: api diagnostics"
+          git add diagnostics-*.txt
+          git commit -m "chore: api diagnostics ${{ matrix.os }}" || echo "no changes"
+          git pull --rebase
           git push
