@@ -7,6 +7,7 @@
   const DATA_GZ_URL = "./data.json.gz";
   const PAGE = 36;
   const CKEY = "gohyang-compare-v1";
+  const THEME_KEY = "gohyang-theme";
   const nf = new Intl.NumberFormat("ko-KR");
   const $ = (s) => document.querySelector(s);
 
@@ -68,6 +69,8 @@
     exportBtn: $("#exportBtn"),
     dataTime: $("#dataTime"),
     refreshBtn: $("#refreshBtn"),
+    themeBtn: $("#themeBtn"),
+    themeLabel: $("#themeLabel"),
     statItems: $("#statItems"),
     statUnder: $("#statUnder"),
     statEvents: $("#statEvents"),
@@ -89,10 +92,24 @@
   init();
 
   function init() {
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
     restoreURL();
     bindEvents();
     renderSkeletons();
     loadData(false);
+  }
+
+  function applyTheme(t) {
+    const next = t === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
+    if (el.themeLabel) el.themeLabel.textContent = next === "light" ? "라이트 모드" : "다크 모드";
+    if (el.themeBtn) {
+      const use = el.themeBtn.querySelector("use");
+      if (use) use.setAttribute("href", next === "light" ? "#i-sun" : "#i-moon");
+      el.themeBtn.setAttribute("aria-label", next === "light" ? "다크 테마로 전환" : "라이트 테마로 전환");
+      el.themeBtn.title = next === "light" ? "다크 테마로 전환" : "라이트 테마로 전환";
+    }
   }
 
   /* ── data ─────────────────────────────────────────────── */
@@ -696,6 +713,10 @@
     el.exportBtn.addEventListener("click", exportCSV);
 
     el.refreshBtn.addEventListener("click", refreshData);
+    el.themeBtn?.addEventListener("click", () => {
+      const cur = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      applyTheme(cur === "light" ? "dark" : "light");
+    });
 
     el.compareBtn.addEventListener("click", openCompare);
     el.dockClear.addEventListener("click", () => {
