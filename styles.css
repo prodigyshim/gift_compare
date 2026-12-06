@@ -115,6 +115,11 @@
 [data-theme="light"] .cmp-price { color: var(--ink); }
 [data-theme="light"] .cmp-card { background: var(--surface); border-color: var(--line); }
 [data-theme="light"] .cmp-card-rows > div { background: var(--surface-2); border-color: var(--line); }
+[data-theme="light"] .cmp-card-links { border-top-color: var(--line); }
+[data-theme="light"] .detail { color: var(--muted); }
+[data-theme="light"] .detail:hover { color: #4c7f10; }
+[data-theme="light"] .cmp-link,
+[data-theme="light"] .ev-link { color: #4c7f10; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -304,6 +309,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .card {
   position: relative; display: flex; flex-direction: column; overflow: hidden;
   background: var(--surface); border: 1px solid var(--line); border-radius: 15px;
+  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #333b2f; }
@@ -544,7 +550,9 @@ body:has(.compare-dock.show) .footer { padding-bottom: 118px; }
 .cmp-card-rows .cmp-price { font-size: 18px; }
 .cmp-card-evs { margin-top: 12px; }
 .cmp-card-evs .cmp-none { display: block; padding: 10px 0 2px; }
-.cmp-card .cmp-link { margin-top: 12px; padding-top: 11px; border-top: 1px solid #1d221c; font-size: 11.5px; }
+.cmp-card-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; padding-top: 11px; border-top: 1px solid #1d221c; }
+.cmp-card .cmp-link { font-size: 11.5px; }
+.cmp-ev-link { align-self: flex-start; }
 
 /* Toast */
 .toast {

@@ -17,6 +17,7 @@
     }[c]));
 
   const detailURL = (code) => `${BASE}/items/details.html?code=${encodeURIComponent(code || "")}`;
+  const eventURL = (ev) => `${BASE}/featured/eventDetail.html?pages=${encodeURIComponent(ev?.id ?? "")}`;
 
   const CERT = {
     confirmed: { short: "확정", full: "확정 혜택", cls: "confirmed" },
@@ -337,6 +338,9 @@
     const card = document.createElement("article");
     card.className = "card" + (picked ? " selected" : "");
     card.dataset.id = it.id;
+    card.tabIndex = 0;
+    card.setAttribute("role", "link");
+    card.setAttribute("aria-label", `${it.name} — 상품 상세페이지 열기`);
 
     const eventBadge = best
       ? `<button class="badge event cert-${certCls(certOf(best))}" type="button" data-ev-open="${esc(it.regionCode)}" title="이벤트 혜택 보기">
@@ -363,14 +367,23 @@
         <button class="pick${picked ? " on" : ""}" type="button" data-pick>
           <svg class="ico"><use href="#${picked ? "i-check" : "i-plus"}"/></svg>${picked ? "담김" : "비교"}
         </button>
-        <a class="detail" href="${detailURL(it.code)}" target="_blank" rel="noopener">
-          상세 <svg class="ico"><use href="#i-external"/></svg>
-        </a>
+        ${best ? `<a class="detail" href="${eventURL(best)}" target="_blank" rel="noopener" title="이벤트 상세페이지 보기">
+          이벤트 상세 <svg class="ico"><use href="#i-external"/></svg>
+        </a>` : ""}
       </div>`;
 
     const img = card.querySelector("img");
     if (img) img.addEventListener("error", () => img.closest(".thumb")?.classList.add("noimg"), { once: true });
 
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      window.open(detailURL(it.code), "_blank", "noopener,noreferrer");
+    });
+    card.addEventListener("keydown", (e) => {
+      if (e.target !== card || (e.key !== "Enter" && e.key !== " ")) return;
+      e.preventDefault();
+      window.open(detailURL(it.code), "_blank", "noopener,noreferrer");
+    });
     card.querySelector("[data-ev-open]")?.addEventListener("click", (e) => {
       e.stopPropagation();
       openEvents(it.regionCode);
@@ -472,6 +485,8 @@
           ${best?.delivery ? `<span><b>지급</b>${esc(best.delivery)}</span>` : ""}
           ${conditions.length ? `<span><b>조건</b>${esc(conditions.join(" · "))}</span>` : ""}
         </div>
+        ${best ? `<a class="cmp-link cmp-ev-link" href="${eventURL(best)}" target="_blank" rel="noopener">
+          이벤트 상세페이지 <svg class="ico"><use href="#i-external"/></svg></a>` : ""}
         ${evs.map((ev) => `
           <details class="cmp-raw">
             <summary><strong>${esc(ev.name)}</strong><em>${esc(ev.start)} ~ ${esc(ev.end)}</em></summary>
@@ -541,9 +556,14 @@
               </details>`
               : `<p class="cmp-none">진행중 이벤트가 없습니다.</p>`}
           </div>
-          <a class="cmp-link" href="${detailURL(it.code)}" target="_blank" rel="noopener">
-            상세페이지 <svg class="ico"><use href="#i-external"/></svg>
-          </a>
+          <div class="cmp-card-links">
+            <a class="cmp-link" href="${detailURL(it.code)}" target="_blank" rel="noopener">
+              상품 상세 <svg class="ico"><use href="#i-external"/></svg>
+            </a>
+            ${best ? `<a class="cmp-link" href="${eventURL(best)}" target="_blank" rel="noopener">
+              이벤트 상세 <svg class="ico"><use href="#i-external"/></svg>
+            </a>` : ""}
+          </div>
         </article>`;
     }).join("")}</div>`;
 
@@ -607,7 +627,7 @@
             <summary>이벤트 원문 보기</summary>
             <div class="ev-body">${esc(body)}</div>
           </details>
-          <a class="ev-link" href="${BASE}/featured/eventDetail.html?pages=${encodeURIComponent(ev.id)}" target="_blank" rel="noopener">
+          <a class="ev-link" href="${eventURL(ev)}" target="_blank" rel="noopener">
             이벤트 상세페이지 <svg class="ico"><use href="#i-external"/></svg>
           </a>
         </div>`;
