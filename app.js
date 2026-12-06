@@ -457,47 +457,27 @@
     add("cmp-label", "포인트");
     for (const it of list) add("", `<span class="cmp-price">${nf.format(it.price)}<span>P</span></span>`);
 
-    add("cmp-label", "진행중<br>이벤트");
+    add("cmp-label", "혜택");
     for (const it of list) {
       const evs = REGION_EVENTS.get(it.regionCode) || [];
-      add("", evs.length ? `<strong>${evs.length}건</strong>` : `<span class="cmp-none">없음</span>`);
-    }
-
-    add("cmp-label", "혜택<br>확정도");
-    for (const it of list) {
-      const evs = REGION_EVENTS.get(it.regionCode) || [];
-      if (!evs.length) { add("", `<span class="cmp-none">-</span>`); continue; }
-      add("", `<div class="cmp-certs">${evs.map((ev) =>
-        `<span class="badge cert ${certCls(certOf(ev))}">${CERT[certOf(ev)].short}</span>`).join("")}</div>`);
-    }
-
-    add("cmp-label", "혜택 요약");
-    for (const it of list) {
-      const best = bestEvent(REGION_EVENTS.get(it.regionCode));
-      add("", best?.summary ? `<p class="cmp-summary">${esc(best.summary)}</p>` : `<span class="cmp-none">혜택 정보 없음</span>`);
-    }
-
-    add("cmp-label", "받는 방법");
-    for (const it of list) {
-      const best = bestEvent(REGION_EVENTS.get(it.regionCode));
-      if (!best) { add("", `<span class="cmp-none">-</span>`); continue; }
+      const best = bestEvent(evs);
       const { methods, conditions } = eventFacts(best);
-      add("", `<div class="cmp-facts">
-        <span><b>방식</b>${esc(methods.join(" · ") || "확인 필요")}</span>
-        ${best.delivery ? `<span><b>지급</b>${esc(best.delivery)}</span>` : ""}
-        ${conditions.length ? `<span><b>조건</b>${esc(conditions.join(" · "))}</span>` : ""}
+      if (!evs.length) { add("", `<p class="cmp-none">진행중 이벤트가 없습니다.</p>`); continue; }
+      add("", `<div class="cmp-bene">
+        <div class="cmp-bene-certs">${evs.map((ev) =>
+          `<span class="badge cert ${certCls(certOf(ev))}">${CERT[certOf(ev)].short}</span>`).join("")}</div>
+        ${best?.summary ? `<p class="cmp-summary">${esc(best.summary)}</p>` : `<p class="cmp-none">혜택 정보 없음</p>`}
+        <div class="cmp-facts">
+          <span><b>방식</b>${esc(methods.join(" · ") || "확인 필요")}</span>
+          ${best?.delivery ? `<span><b>지급</b>${esc(best.delivery)}</span>` : ""}
+          ${conditions.length ? `<span><b>조건</b>${esc(conditions.join(" · "))}</span>` : ""}
+        </div>
+        ${evs.map((ev) => `
+          <details class="cmp-raw">
+            <summary><strong>${esc(ev.name)}</strong><em>${esc(ev.start)} ~ ${esc(ev.end)}</em></summary>
+            <p>${esc(ev.body || "본문이 이미지로만 제공됩니다. 상세페이지에서 확인해 주세요.")}</p>
+          </details>`).join("")}
       </div>`);
-    }
-
-    add("cmp-label", "이벤트<br>원문");
-    for (const it of list) {
-      const evs = REGION_EVENTS.get(it.regionCode) || [];
-      if (!evs.length) { add("", `<span class="cmp-none">진행중 이벤트가 없습니다.</span>`); continue; }
-      add("", evs.map((ev) => `
-        <details class="cmp-raw">
-          <summary><strong>${esc(ev.name)}</strong><em>${esc(ev.start)} ~ ${esc(ev.end)}</em></summary>
-          <p>${esc(ev.body || "본문이 이미지로만 제공됩니다. 상세페이지에서 확인해 주세요.")}</p>
-        </details>`).join(""));
     }
 
     add("cmp-label", "상세");
