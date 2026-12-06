@@ -102,6 +102,12 @@
 [data-theme="light"] .footer-note { color: #788576; }
 [data-theme="light"] .hint .ico { color: var(--muted); }
 [data-theme="light"] .ambient { background-image: linear-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px); }
+[data-theme="light"] .modal-card { background: var(--surface); border-color: var(--line); }
+[data-theme="light"] .modal-x { background: var(--surface-2); border-color: var(--line); color: var(--muted); }
+[data-theme="light"] .modal-x:hover { background: var(--bg-2); border-color: #c9d2b8; color: var(--ink); }
+[data-theme="light"] .ev-body { background: #f6f8ee; border-color: var(--line); color: var(--ink-2); }
+[data-theme="light"] .ev-label { color: var(--muted); }
+[data-theme="light"] .ev-benefit { border-color: rgba(127, 196, 31, 0.28); background: linear-gradient(180deg, rgba(127, 196, 31, 0.08), rgba(127, 196, 31, 0.02)); }
 [data-theme="light"] .name { color: var(--ink); }
 [data-theme="light"] .price { color: var(--ink); }
 [data-theme="light"] .ev-line { color: var(--muted); }
