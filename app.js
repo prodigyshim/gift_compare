@@ -8,6 +8,8 @@
   const PAGE = 36;
   const CKEY = "gohyang-compare-v1";
   const THEME_KEY = "gohyang-theme";
+  const THEME_CHOICE_KEY = "gohyang-theme-choice";
+  const DEFAULT_THEME = "light";
   const nf = new Intl.NumberFormat("ko-KR");
   const $ = (s) => document.querySelector(s);
 
@@ -93,17 +95,32 @@
   init();
 
   function init() {
-    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    let saved = null;
+    try {
+      if (localStorage.getItem(THEME_CHOICE_KEY) === "1") {
+        saved = localStorage.getItem(THEME_KEY);
+      } else {
+        localStorage.removeItem(THEME_KEY);
+      }
+    } catch (e) { /* ignore */ }
+    applyTheme(saved || DEFAULT_THEME, false);
     restoreURL();
     bindEvents();
     renderSkeletons();
     loadData(false);
   }
 
-  function applyTheme(t) {
+  function applyTheme(t, persist = true) {
     const next = t === "light" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, next);
+        localStorage.setItem(THEME_CHOICE_KEY, "1");
+      } catch (e) { /* ignore */ }
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", next === "light" ? "#f3f5ec" : "#080a08");
     if (el.themeLabel) el.themeLabel.textContent = next === "light" ? "라이트 모드" : "다크 모드";
     if (el.themeBtn) {
       const use = el.themeBtn.querySelector("use");

@@ -1,4 +1,4 @@
-/* 고향선물 — dark editorial theme */
+/* 고향선물 — theme (light via data-theme="light", dark base tokens) */
 :root {
   color-scheme: dark;
   --bg: #080a08;
